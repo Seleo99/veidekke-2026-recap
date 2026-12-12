@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veidekke Sweden · Jul 2026 · Built Together</title>
+<meta name="description" content="A year-end recap for everyone at Veidekke Sweden: what we built in 2026 and where we go in 2027.">
+<meta name="theme-color" content="#2B0A12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Stand-in typeface. Swap for Veidekke's official font from the brand centre before launch. -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Veidekke palette — red verified from the official logo SVG; burgundy + blush taken from the 2026 reports */
+    --red:#F61B33;
+    --red-deep:#C8102E;
+    --burgundy:#2B0A12;
+    --burgundy-2:#4A1220;
+    --blush:#FDEDEE;
+    --blush-2:#F9D9DC;
+    --ink:#1E0A0F;
+    --muted:#6B4A51;
+    --white:#FFFFFF;
+    --radius:22px;
+    --font:"Figtree", "Helvetica Neue", Arial, system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);color:var(--ink);background:var(--blush);line-height:1.5;overflow-x:hidden}
+  img,svg{display:block;max-width:100%}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  section{position:relative;padding:clamp(80px,12vw,140px) 0}
+  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+  h1,h2,h3{line-height:1.02;letter-spacing:-.025em;font-weight:800}
+  h2{font-size:clamp(2.2rem,6.5vw,4.6rem);margin:.35em 0 .4em}
+  h3{font-size:clamp(1.4rem,3vw,1.9rem)}
+  .lead{font-size:clamp(1.1rem,2.2vw,1.35rem);max-width:40ch;color:var(--muted)}
+  .dark{background:var(--burgundy);color:var(--white)}
+  .dark .lead{color:#E8C9CE}
+  .red{background:var(--red);color:var(--white)}
+  .red .eyebrow{color:var(--burgundy)}
+  .accent{color:var(--red)}
+
+  /* progress bar */
+  #progress{position:fixed;inset:0 0 auto 0;height:4px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:50}
+
+  /* top bar */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;pointer-events:none;background:rgba(43,10,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s}
+  .topbar.on-light{background:rgba(253,237,238,.92)}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.03em;color:var(--white);pointer-events:auto;mix-blend-mode:normal;display:flex;align-items:flex-start;gap:2px}
+  .logo .sq{width:7px;height:7px;background:var(--red);display:inline-block;margin-top:2px;border-radius:1px}
+  .topbar.on-light .logo{color:var(--burgundy)}
+  .chip{pointer-events:auto;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white);border:1.5px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:999px;background:rgba(43,10,18,.35);backdrop-filter:blur(6px)}
+  .topbar.on-light .chip{color:var(--burgundy);border-color:rgba(43,10,18,.25);background:rgba(253,237,238,.7)}
+
+  /* HERO */
+  .hero{min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 64px;background:var(--burgundy);color:var(--white);overflow:hidden}
+  .hero .grid-bg{position:absolute;inset:0;opacity:.18;background-image:linear-gradient(var(--red) 1px,transparent 1px),linear-gradient(90deg,var(--red) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 70%)}
+  .hero h1{font-size:clamp(3.4rem,13vw,10rem);font-weight:900;letter-spacing:-.05em}
+  .hero h1 .yr{display:block;color:var(--red)}
+  .hero p{font-size:clamp(1.15rem,2.6vw,1.6rem);max-width:30ch;margin-top:24px;color:#F3D8DC}
+  .scroll-cue{margin-top:48px;display:inline-flex;align-items:center;gap:12px;font-weight:600;color:#F3D8DC;font-size:.95rem}
+  .scroll-cue span{width:28px;height:44px;border:2px solid currentColor;border-radius:14px;position:relative}
+  .scroll-cue span::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--red);animation:cue 1.8s infinite}
+  @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+  .hero-blocks{position:absolute;right:-40px;top:14%;display:grid;grid-template-columns:repeat(4,64px);gap:10px;opacity:.95}
+  .hero-blocks i{width:64px;height:64px;border-radius:8px;background:var(--burgundy-2);animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .hero-blocks i.r{background:var(--red)}
+  @keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+  @media (max-width:700px){.hero-blocks{grid-template-columns:repeat(3,44px);gap:8px;right:-10px;top:96px}.hero-blocks i{width:44px;height:44px}}
+
+  /* INTRO letter */
+  .letter p{font-size:clamp(1.35rem,3.4vw,2.3rem);font-weight:600;line-height:1.3;letter-spacing:-.015em;max-width:26ch}
+  .letter p+p{margin-top:.9em}
+  .letter .sig{font-size:1rem;font-weight:500;color:var(--muted);margin-top:32px}
+
+  /* STATS */
+  .stats-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:48px}
+  .stat{grid-column:span 6;background:var(--white);border-radius:var(--radius);padding:28px 28px 30px;position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+  .stat.wide{grid-column:span 12}
+  .stat.third{grid-column:span 4}
+  .stat.dark{background:var(--burgundy)}
+  .stat.red{background:var(--red)}
+  .stat .label{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+  .stat.dark .label,.stat.red .label{color:#FFC9CF}
+  .stat .num{font-size:clamp(3rem,8vw,5.6rem);font-weight:900;letter-spacing:-.045em;line-height:.95;margin:18px 0 10px}
+  .stat .num small{font-size:.42em;font-weight:800;letter-spacing:-.02em}
+  .stat .desc{font-size:1.02rem;color:var(--muted);max-width:42ch}
+  .stat.dark .desc,.stat.red .desc{color:#FBE3E6}
+  .stat .src{font-size:.72rem;color:#9C7C83;margin-top:12px}
+  .stat.dark .src,.stat.red .src{color:#E6B5BC}
+  @media (max-width:820px){.stat,.stat.third{grid-column:span 12}}
+
+  /* bars for steady growth */
+  .bars{display:flex;align-items:flex-end;gap:14px;margin-top:22px}
+  .bar{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;text-align:center}
+  .bar b{display:block;width:100%;border-radius:10px 10px 4px 4px;background:var(--blush-2);height:0;transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar.now b{background:var(--red)}
+  .bar span{font-size:.85rem;font-weight:700;color:var(--muted)}
+  .bar em{font-style:normal;font-size:.95rem;font-weight:800}
+
+  /* safety meter */
+  .lti{display:flex;align-items:center;gap:20px;margin-top:22px;flex-wrap:wrap}
+  .lti .from{font-size:2.4rem;font-weight:800;color:#E6B5BC;text-decoration:line-through;text-decoration-thickness:3px}
+  .lti .arrow{font-size:2rem;color:var(--white)}
+
+  /* placeholder */
+  .ph{outline:2px dashed var(--red);outline-offset:4px;border-radius:6px}
+  .ph-note{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:var(--white);padding:3px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+  .stat.dark .ph,.stat.red .ph{outline-color:#FFC9CF}
+
+  /* VARIETY */
+  .mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+  .tile{background:var(--white);border-radius:var(--radius);padding:24px 22px 26px;position:relative;overflow:hidden}
+  .tile::before{content:"";position:absolute;left:22px;top:0;width:36px;height:5px;border-radius:0 0 4px 4px;background:var(--red)}
+  .tile b{display:block;font-size:1.3rem;font-weight:800;margin:8px 0 6px}
+  .tile p{color:var(--muted);font-size:1rem}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .two-col > div{background:var(--burgundy);color:var(--white);border-radius:var(--radius);padding:30px 28px}
+  .two-col > div:last-child{background:var(--red)}
+  .two-col h3{margin-bottom:16px}
+  .ticks{list-style:none;display:grid;gap:12px}
+  .ticks li{padding-left:26px;position:relative;color:#FBE3E6}
+  .ticks li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:3px;background:var(--red)}
+  .two-col > div:last-child .ticks li::before{background:var(--burgundy)}
+  .ticks b{color:var(--white)}
+  @media (max-width:820px){.mosaic,.two-col{grid-template-columns:1fr}}
+
+  /* PROJECTS */
+  .projects-intro h2{max-width:14ch}
+  .project{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(64px,9vw,110px)}
+  .project:nth-of-type(even) .art{order:2}
+  .project .art{aspect-ratio:1/1;border-radius:28px;background:var(--burgundy);position:relative;overflow:hidden}
+  .project .art svg{position:absolute;inset:0;width:100%;height:100%}
+  .project .tag{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+  .project .tag::before{content:"";width:22px;height:3px;background:var(--red);border-radius:2px}
+  .project h3{font-size:clamp(2rem,5vw,3.3rem);margin:14px 0 16px}
+  .project p{font-size:1.1rem;color:#E8C9CE;max-width:46ch}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .facts span{font-size:.9rem;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--burgundy-2);color:var(--white)}
+  .lesson{margin-top:22px;padding-left:16px;border-left:3px solid var(--red);font-weight:600;color:var(--white);font-size:1.05rem;max-width:46ch}
+  @media (max-width:820px){.project{grid-template-columns:1fr}.project:nth-of-type(even) .art{order:0}.project .art{aspect-ratio:4/3}}
+
+  .principle{margin-top:clamp(80px,10vw,120px);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .principle div{border:1.5px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:26px}
+  .principle b{display:block;font-size:1.5rem;font-weight:800;margin-bottom:8px;color:var(--red)}
+  .principle p{color:#E8C9CE}
+  @media (max-width:820px){.principle{grid-template-columns:1fr}}
+
+  /* PIVOT */
+  .pivot{min-height:90svh;display:flex;align-items:center;text-align:left}
+  .pivot h2{font-size:clamp(2.6rem,8.5vw,7rem);max-width:13ch}
+  .pivot p{font-size:clamp(1.15rem,2.4vw,1.5rem);max-width:34ch;margin-top:22px;color:#FFE3E6}
+
+  /* PILLARS */
+  .pillar{display:grid;grid-template-columns:120px 1fr;gap:clamp(16px,4vw,48px);padding:clamp(40px,6vw,64px) 0;border-top:1.5px solid var(--blush-2)}
+  .pillar:first-of-type{border-top:0}
+  .pillar .n{font-size:clamp(3.5rem,9vw,6.5rem);font-weight:900;letter-spacing:-.05em;color:var(--red);line-height:.9}
+  .pillar h3{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px}
+  .pillar .lead{max-width:52ch}
+  .you{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .you div{background:var(--white);border-radius:18px;padding:20px 20px 22px}
+  .you b{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+  .you p{font-size:1rem;font-weight:600;line-height:1.35}
+  @media (max-width:820px){.pillar{grid-template-columns:1fr}.you{grid-template-columns:1fr}}
+
+  /* REVEAL digital */
+  .reveal-digital{background:var(--burgundy);color:var(--white);overflow:hidden}
+  .reveal-digital .new{display:inline-block;background:var(--red);color:var(--white);font-weight:800;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px;animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(246,27,51,.55)}50%{box-shadow:0 0 0 14px rgba(246,27,51,0)}}
+  .reveal-digital h2{font-size:clamp(2.6rem,8vw,6.4rem);max-width:12ch}
+  .paper{display:flex;align-items:center;gap:clamp(12px,3vw,32px);margin:40px 0 10px;flex-wrap:wrap}
+  .paper .sheet{width:110px;height:140px;border-radius:10px;background:#F3D8DC;position:relative;transition:transform 1s,opacity 1s}
+  .paper .sheet::before{content:"";position:absolute;left:16px;right:16px;top:22px;height:6px;border-radius:3px;background:#D9AEB5;box-shadow:0 16px 0 #D9AEB5,0 32px 0 #D9AEB5,0 48px 0 #D9AEB5,0 64px 0 #D9AEB5}
+  .paper .sheet.s2{transform:rotate(-8deg)}
+  .paper .sheet.s3{transform:rotate(6deg)}
+  .paper.go .sheet.s1{transform:translate(30px,-20px) rotate(-14deg);opacity:.0}
+  .paper.go .sheet.s2{transform:translate(20px,-30px) rotate(-20deg);opacity:.0;transition-delay:.15s}
+  .paper.go .sheet.s3{transform:translate(10px,-40px) rotate(12deg);opacity:.0;transition-delay:.3s}
+  .paper .to{font-size:2.4rem;color:var(--red);font-weight:800}
+  .paper .tablet{width:150px;height:110px;border-radius:14px;border:4px solid var(--white);position:relative;display:grid;place-items:center;opacity:.25;transition:opacity 1s .5s}
+  .paper.go .tablet{opacity:1}
+  .paper .tablet svg{width:64px;height:64px}
+  .dig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+  .dig-grid div{background:var(--burgundy-2);border-radius:var(--radius);padding:24px}
+  .dig-grid b{display:block;font-size:1.25rem;margin-bottom:6px}
+  .dig-grid p{color:#E8C9CE}
+  @media (max-width:820px){.dig-grid{grid-template-columns:1fr}}
+
+  /* PROMISE */
+  .promise h2{max-width:16ch}
+  .actions{counter-reset:a;display:grid;gap:12px;margin-top:36px;max-width:780px}
+  .actions li{list-style:none;counter-increment:a;display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;background:var(--white);border-radius:18px;padding:20px 22px}
+  .actions li::before{content:counter(a);width:44px;height:44px;border-radius:12px;background:var(--red);color:var(--white);display:grid;place-items:center;font-weight:900;font-size:1.25rem}
+  .actions b{display:block;font-size:1.15rem}
+  .actions span{color:var(--muted)}
+
+  /* FINALE */
+  .finale{min-height:100svh;display:flex;align-items:center;background:var(--red);color:var(--white);text-align:center;overflow:hidden}
+  .finale h2{font-size:clamp(3.2rem,12vw,9rem);font-weight:900;letter-spacing:-.05em;margin:0 auto}
+  .finale p{font-size:clamp(1.15rem,2.6vw,1.6rem);max-width:30ch;margin:22px auto 0}
+  .finale .tack{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;margin-top:44px;color:var(--burgundy)}
+  .share{margin-top:36px;display:inline-flex;gap:10px;align-items:center;background:var(--burgundy);color:var(--white);border:0;font:inherit;font-weight:700;padding:14px 22px;border-radius:999px;cursor:pointer}
+  .share:hover{background:var(--burgundy-2)}
+  footer{background:var(--burgundy);color:#C99AA2;font-size:.8rem;padding:32px 0 calc(32px + env(safe-area-inset-bottom))}
+  footer a{color:#F3D8DC}
+
+  /* ===== JUL EDITION ===== */
+  :root{--gold:#FFC857;--snow:#FFFFFF}
+  /* snowfall */
+  .snowfall{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+  .snowfall i{position:absolute;top:-12px;border-radius:50%;background:var(--snow);box-shadow:0 0 3px rgba(74,18,32,.35);will-change:transform;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate3d(0,-20px,0)}50%{transform:translate3d(var(--dx),50vh,0)}100%{transform:translate3d(0,105vh,0)}}
+
+  /* crane in hero */
+  .crane{position:absolute;right:0;top:64px;width:min(52vw,460px);z-index:0;overflow:visible}
+  .crane .cb{animation:tw 1.3s ease-in-out infinite alternate}
+  @keyframes tw{from{opacity:.25}to{opacity:1}}
+  .crane .star,.tree .star{transform-box:fill-box;transform-origin:center;animation:starpulse 2.4s ease-in-out infinite}
+  @keyframes starpulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(12deg)}}
+  @media (max-width:700px){.crane{top:70px;width:62vw;right:-4vw}}
+
+  /* garlands */
+  .garland{position:absolute;left:0;right:0;top:0;height:52px;pointer-events:none;z-index:2}
+  .garland svg{position:absolute;inset:0;width:100%;height:100%}
+  .garland .gb{position:absolute;width:11px;height:17px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;transform:translate(-50%,0) rotate(var(--r));transform-origin:50% 0;animation:tw 1.5s ease-in-out infinite alternate}
+  .garland .gb::before{content:"";position:absolute;left:2px;right:2px;top:-4px;height:5px;border-radius:2px;background:var(--burgundy-2)}
+
+  /* advent candles */
+  .advent{margin-top:44px;max-width:520px}
+  .advent svg{width:100%;height:auto;overflow:visible}
+  .advent .flame{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .6s}
+  .advent .lit .flame{opacity:1;animation:flicker 1.1s ease-in-out infinite alternate}
+  .advent .glow{opacity:0;transition:opacity .8s}
+  .advent .lit .glow{opacity:.55}
+  .advent .lbl{opacity:.55;transition:opacity .6s}
+  .advent .lit .lbl{opacity:1}
+  @keyframes flicker{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.04,.96) rotate(-1deg)}}
+  .advent-cap{font-size:.95rem;font-weight:600;color:#FFE3E6;margin-top:14px}
+
+  /* block-built tree */
+  .tree{width:min(260px,62vw);margin:0 auto 26px;overflow:visible}
+  .tree .tb{opacity:0;transform-box:fill-box}
+  .tree.go .tb{animation:drop .75s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
+  @keyframes drop{0%{transform:translateY(-320px);opacity:0}70%{transform:translateY(5px);opacity:1}100%{transform:none;opacity:1}}
+  .tree .star{opacity:0}
+  .tree.go .star{opacity:1;transition:opacity .5s 2.3s}
+  .tree .gift{opacity:0}
+  .tree.go .gift{opacity:1;transition:opacity .5s 2.4s}
+  .tree .orn{opacity:0}
+  .tree.go .orn{opacity:1;transition:opacity .4s 2.6s;animation:tw 1.2s 2.6s ease-in-out infinite alternate}
+
+  /* window stars & lights in project art */
+  .art .wl{animation:tw 2s ease-in-out infinite alternate}
+
+  /* reveal animation */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .hero-blocks i,.scroll-cue span::after,.reveal-digital .new{animation:none}
+    .snowfall{display:none}
+    .crane *,.garland .gb,.art .wl,.advent .lit .flame{animation:none!important}
+    .tree .tb,.tree .star,.tree .orn,.tree .gift{opacity:1!important;animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="topbar" id="topbar">
+  <div class="logo" aria-label="Veidekke">Veidekke<span class="sq"></span></div>
+  <div class="chip">God Jul · 2026</div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <!-- Christmas crane: a site tradition -->
+  <svg class="crane" viewBox="0 0 300 360" aria-hidden="true">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <!-- ties -->
+    <path d="M218 12 L14 42 M218 12 L292 42" stroke="#6B2A36" stroke-width="1.5"/>
+    <!-- jib & counter-jib lattice -->
+    <g stroke="#F61B33" stroke-width="2.4" fill="none">
+      <path d="M10 42 H296 M10 56 H296"/>
+      <path d="M10 42 L22 56 L34 42 L46 56 L58 42 L70 56 L82 42 L94 56 L106 42 L118 56 L130 42 L142 56 L154 42 L166 56 L178 42 L190 56 L202 42 L214 56 L226 42 L238 56 L250 42 L262 56 L274 42 L286 56 L296 42"/>
+      <!-- apex -->
+      <path d="M210 42 L218 12 L226 42"/>
+      <!-- mast -->
+      <path d="M210 56 V360 M226 56 V360"/>
+      <path d="M210 56 L226 74 L210 92 L226 110 L210 128 L226 146 L210 164 L226 182 L210 200 L226 218 L210 236 L226 254 L210 272 L226 290 L210 308 L226 326 L210 344 L226 360"/>
+    </g>
+    <!-- snow on the jib -->
+    <path d="M10 41 H296" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    <!-- counterweight & cab -->
+    <rect x="262" y="57" width="32" height="24" rx="3" fill="#C8102E"/>
+    <rect x="262" y="55" width="32" height="4" rx="2" fill="#FFFFFF"/>
+    <rect x="227" y="58" width="22" height="18" rx="3" fill="#F9D9DC"/>
+    <rect x="231" y="62" width="14" height="7" rx="1.5" fill="#FFC857" class="cb"/>
+    <!-- star on top -->
+    <path class="star" filter="url(#glow)" fill="#FFC857" d="M218 -10 L222.7 0.5 L234 1.3 L225.3 8.6 L228 19.6 L218 13.6 L208 19.6 L210.7 8.6 L202 1.3 L213.3 0.5 Z"/>
+    <!-- lights (generated) -->
+    <g id="crane-lights" filter="url(#glow)"></g>
+    <!-- trolley + swinging gift -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 70 0; 0 0" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
+      <rect x="64" y="56" width="22" height="8" rx="2" fill="#F9D9DC"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-7 75 64; 7 75 64; -7 75 64" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
+        <path d="M75 64 V186" stroke="#F9D9DC" stroke-width="1.5"/>
+        <path d="M70 186 h10 l-5 8 z" fill="#F9D9DC"/>
+        <!-- gift -->
+        <rect x="55" y="196" width="40" height="34" rx="4" fill="#F61B33"/>
+        <rect x="52" y="192" width="46" height="10" rx="3" fill="#C8102E"/>
+        <rect x="72" y="192" width="6" height="38" fill="#FFC857"/>
+        <path d="M75 192 C 64 178, 56 188, 75 192 C 94 188, 86 178, 75 192 Z" fill="#FFC857"/>
+      </g>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Jul edition · Your year at Veidekke Sweden</div>
+    <h1>Built<br>together.<span class="yr">2026</span></h1>
+    <p>This is what you made possible this year: every site, every shift, every safe day home.</p>
+    <div class="scroll-cue"><span aria-hidden="true"></span> Scroll to see your year</div>
+  </div>
+</section>
+
+<!-- 2. LETTER -->
+<section class="letter">
+  <div class="garland" data-colors="#F61B33,#FFC857,#2B0A12,#FFC857" data-wire="#4A1220" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Before the numbers</div>
+    <p class="rv">Behind every number on this page is a person who chose to do things <span class="accent">properly</span>.</p>
+    <p class="rv d1">Who stopped work to make a site safer. Who stayed curious when the job had never been done before. Who looked out for a colleague.</p>
+    <p class="rv d2">That's what being the contractor that puts people first means. Here's what it added up to.</p>
+  </div>
+</section>
+
+<!-- 3. NUMBERS -->
+<section class="numbers" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">2026 in numbers</div>
+    <h2 class="rv">Steady. Strong.<br><span class="accent">Together.</span></h2>
+    <p class="lead rv">We don't chase quick growth. We build bit by bit, so that every year stands on the last.</p>
+
+    <div class="stats-grid">
+      <!-- Size of the year -->
+      <article class="stat wide rv">
+        <div>
+          <div class="label">What we built together</div>
+          <div class="num"><span data-count="13.6" data-dec="1">0</span><small> bn SEK</small></div>
+          <p class="desc">Revenue for Veidekke Sweden in 2025. Every krona of it is a home, a road, a tunnel or a school that our colleagues built.</p>
+        </div>
+        <div class="bars" data-bars>
+          <div class="bar"><em>7.0 bn</em><b data-h="100"></b><span>Construction Sweden</span></div>
+          <div class="bar now"><em>6.6 bn</em><b data-h="94"></b><span>Infrastructure Sweden</span></div>
+        </div>
+        <div class="src">2025 revenue in SEK. Veidekke annual report 2025 (segment figures), converted at the Riksbank 2025 average rate.</div>
+      </article>
+
+      <!-- Growth -->
+      <article class="stat red rv">
+        <div>
+          <div class="label">Construction Sweden · 2026</div>
+          <div class="num">+<span data-count="22">0</span><small>%</small></div>
+          <p class="desc">Revenue growth in Q3 2026 vs the same quarter last year, with activity rising especially in Stockholm, and profit up too. House building is on the way up again.</p>
+        </div>
+        <div class="src">Local currency. Veidekke Q3 2026 report</div>
+      </article>
+      <article class="stat dark rv d1">
+        <div>
+          <div class="label">Infrastructure Sweden</div>
+          <div class="num">+<span data-count="8">0</span><small>%</small></div>
+          <p class="desc">Revenue growth in 2025, from 6.1 to 6.6 bn SEK. And it kept going: +12% in Q3 2026, with the margin up to 6.5%. Steady growth, step by step.</p>
+        </div>
+        <div class="src">Veidekke annual reports 2024 and 2025 (in SEK) and Q3 2026 report (local currency)</div>
+      </article>
+
+      <!-- People, profit, Euromining -->
+      <article class="stat third rv">
+        <div>
+          <div class="label">Our people</div>
+          <div class="num"><span data-count="2200">0</span>+</div>
+          <p class="desc">Colleagues across Veidekke Sweden, from the mines of Norrbotten to the building sites of Skåne.</p>
+        </div>
+        <div class="src">Veidekke annual report 2025</div>
+      </article>
+      <article class="stat third red rv d1">
+        <div>
+          <div class="label">Financial strength</div>
+          <div class="num"><span data-count="518">0</span><small> MSEK</small></div>
+          <p class="desc">Profit before tax in 2025. That's the security that lets us invest in people, safety and new ideas.</p>
+        </div>
+        <div class="src">Construction Sweden + Infrastructure Sweden. Veidekke annual report 2025</div>
+      </article>
+      <article class="stat third dark rv d2">
+        <div>
+          <div class="label">Welcome to the family</div>
+          <div class="num">~<span data-count="700">0</span><small> MSEK</small></div>
+          <p class="desc">Revenue from Euromining in its first full year with us, with an 8.5% margin. New colleagues, new mining skills.</p>
+        </div>
+        <div class="src">Veidekke annual report 2025</div>
+      </article>
+
+      <!-- Safety -->
+      <article class="stat dark wide rv">
+        <div>
+          <div class="label">Safety: what matters most</div>
+          <div class="num" style="font-size:clamp(2.2rem,6vw,4rem)">A prize-winning move.</div>
+          <p class="desc">Veidekke's Scandinavian HMS prize for 2025 went to <strong style="color:#fff">our infrastructure team in Kiruna</strong> for moving Kiruna Church: 672 tonnes moved through a town, safely. It shows that the most complex job can also be one of the safest.</p>
+          <div class="facts" style="margin-top:22px">
+            <span>HMS week every year since 2011</span>
+            <span>2025 focus: physical work environment &amp; health</span>
+            <span>Safety training before anyone starts on site</span>
+            <span>Daily risk reviews</span>
+            <span>Goal: zero serious injuries</span>
+          </div>
+        </div>
+        <div class="src">Veidekke Sweden press releases (Mar 2026, Sep 2025) and veidekke.se HMS pages</div>
+      </article>
+
+      <!-- Opening doors -->
+      <article class="stat wide rv">
+        <div>
+          <div class="label">Opening doors</div>
+          <div class="num" style="font-size:clamp(2.2rem,6vw,4rem)">Room for <span class="accent">everyone</span>.</div>
+          <p class="desc">People first also means letting new people in. Since 2025 we've worked with the social enterprise Jobbentrén to bring people born abroad into the trade as apprentices, and with Galaxen Bygg to help people with reduced work capacity find their way back to construction. Meanwhile, our trainees are growing into project managers.</p>
+        </div>
+        <div class="src">Veidekke Sweden press release (Sep 2025) and stories on veidekke.se (2026)</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3b. VARIETY -->
+<section class="variety">
+  <div class="wrap">
+    <div class="eyebrow rv">One company, every kind of job</div>
+    <h2 class="rv">From gold mines to <span class="accent">universities.</span></h2>
+    <p class="lead rv">Few companies do what we do in this many places. Here's a taste of what we started, won and delivered in 2025–2026.</p>
+
+    <div class="mosaic">
+      <div class="tile rv"><b>Gold mine</b><p>About 5,000 metres of drifting for a new ramp at Björkdalsgruvan, one of Europe's largest gold mines.</p></div>
+      <div class="tile rv d1"><b>Defence</b><p>A facility for Fortifikationsverket, built together with Veitech, with a budget of about 1 bn SEK.</p></div>
+      <div class="tile rv d2"><b>Metro</b><p>A 600-metre work tunnel at Årstaberg for Stockholm's new yellow metro line.</p></div>
+      <div class="tile rv"><b>Hydropower</b><p>Strengthening the dam at Söderfors power station for Vattenfall.</p></div>
+      <div class="tile rv d1"><b>Highways</b><p>A new stage of the E20 past Mariestad (about 843 MSEK) and the E20 through Alingsås.</p></div>
+      <div class="tile rv d2"><b>Homes</b><p>156 rental apartments in Lund for Riksbyggen, plus Svanen-labelled homes in Täby and on Ekerö.</p></div>
+      <div class="tile rv"><b>Knowledge</b><p>New university premises of around 20,000 m² for Malmö University.</p></div>
+      <div class="tile rv d1"><b>Culture</b><p>A culture and activity centre in Valsta for Sigtuna Municipality.</p></div>
+      <div class="tile rv d2"><b>Kiruna, again</b><p>After the church, Kiruna's new cemetery for the Church of Sweden.</p></div>
+    </div>
+
+    <div class="two-col">
+      <div class="rv">
+        <h3>New capabilities</h3>
+        <ul class="ticks">
+          <li><b>Mining services</b>: Euromining's new four-year contract with LKAB at Vitåfors.</li>
+          <li><b>Veidekke Prefab</b> joined Veidekke Industri to grow in infrastructure (2026).</li>
+          <li><b>Aggregates</b>: letter of intent to buy Ucklum Grus near Uddevalla (2026).</li>
+          <li><b>New regional teams</b>: foundation work in the south-west, infrastructure in Småland and Östergötland.</li>
+          <li><b>Asphalt</b>: new framework agreements with Solna, Härryda and Ystad.</li>
+        </ul>
+      </div>
+      <div class="rv d1">
+        <h3>Greener, step by step</h3>
+        <ul class="ticks">
+          <li><b>Svanen Generation 4</b>: our base licence was renewed, so we can offer eco-labelled homes to every customer (2026).</li>
+          <li><b>Electric quarry</b>: one of Sweden's first electric wheel loaders in a quarry, plus a public charging station for heavy vehicles at Gillinge (2025).</li>
+          <li><b>Built for electricity, with electricity</b>: electric machines on the road to Volvo's battery factory in Mariestad.</li>
+          <li><b>Lower footprint</b>: climate-improved concrete and HVO fuel at Göteborg Energi's Rya plant, and a clearly lower climate impact than planned on the E20 at Mariestad (2026).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="src rv" style="margin-top:28px;font-size:.75rem;color:#9C7C83">Sources: Veidekke Sweden press releases, 2025–2026.</div>
+  </div>
+</section>
+
+<!-- 4. PROJECTS -->
+<section class="dark projects">
+  <div class="wrap">
+    <div class="projects-intro">
+      <div class="eyebrow rv">What makes us Veidekke</div>
+      <h2 class="rv">We take on the jobs others call <span class="accent">impossible.</span></h2>
+      <p class="lead rv">Not every year, and not recklessly. But when a job has never been done before, our people find a careful, clever way to do it. These are three of them.</p>
+    </div>
+
+    <!-- Kiruna -->
+    <article class="project">
+      <div class="art rv" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#2B0A12"/>
+          <g stroke="#4A1220" stroke-width="1">
+            <path d="M0 330 H400"/><path d="M0 345 H400"/>
+          </g>
+          <path d="M20 330 H380" stroke="#F61B33" stroke-width="3" stroke-dasharray="10 10">
+            <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="1.5s" repeatCount="indefinite"/>
+          </path>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="-40 0; 40 0; -40 0" dur="14s" repeatCount="indefinite"/>
+            <path d="M140 300 V210 L200 150 L260 210 V300 Z" fill="#F61B33"/>
+            <path d="M175 300 V180 L200 100 L225 180 V300 Z" fill="#C8102E"/>
+            <path d="M200 100 V70" stroke="#FDEDEE" stroke-width="4"/>
+            <path d="M190 80 H210" stroke="#FDEDEE" stroke-width="4"/>
+            <rect x="190" y="250" width="20" height="50" fill="#2B0A12"/>
+            <!-- snow on the roofs + warm window -->
+            <path d="M143 209 L200 152 L257 209" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M178 182 L200 104 L222 182" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+            <circle class="wl" cx="200" cy="215" r="9" fill="#FFC857"/>
+            <rect x="120" y="300" width="160" height="16" rx="4" fill="#FDEDEE"/>
+            <g fill="#4A1220"><circle cx="140" cy="322" r="8"/><circle cx="170" cy="322" r="8"/><circle cx="200" cy="322" r="8"/><circle cx="230" cy="322" r="8"/><circle cx="260" cy="322" r="8"/></g>
+          </g>
+          <text x="24" y="44" fill="#F9D9DC" font-family="Figtree,Arial" font-size="15" font-weight="700" letter-spacing="2">KIRUNA · 5 KM</text>
+        </svg>
+      </div>
+      <div>
+        <div class="tag rv">Kiruna · Relocation of cultural buildings</div>
+        <h3 class="rv">We moved a town's heart. Gently.</h3>
+        <p class="rv">As the mine expands beneath Kiruna, the town's history had to move with it. Veidekke and Berggren & Bergman have relocated historic wooden houses one by one. Then came Kiruna Church: 672 tonnes, rolled in one piece to its new home 5 km away. We built the route, prepared the new foundations and moved it.</p>
+        <div class="facts rv">
+          <span>672-tonne church</span><span>Moved in one piece</span><span>12+ historic homes</span><span>For LKAB</span>
+        </div>
+        <p class="lesson rv">What we learned: with enough patience, planning and care, anything can be moved, even something sacred.</p>
+      </div>
+    </article>
+
+    <!-- Cederhusen -->
+    <article class="project">
+      <div class="art rv" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#2B0A12"/>
+          <rect x="0" y="330" width="400" height="70" fill="#4A1220"/>
+          <path d="M40 365 H360" stroke="#F61B33" stroke-width="3" stroke-dasharray="14 10"/>
+          <text x="140" y="390" fill="#C99AA2" font-family="Figtree,Arial" font-size="12" font-weight="700" letter-spacing="2">E4 / E20 TUNNEL</text>
+          <g fill="#C8102E">
+            <rect x="50" y="150" width="62" height="180" rx="4"/>
+            <rect x="124" y="100" width="70" height="230" rx="4" fill="#F61B33"/>
+            <rect x="206" y="125" width="66" height="205" rx="4"/>
+            <rect x="284" y="170" width="62" height="160" rx="4" fill="#F61B33"/>
+          </g>
+          <g stroke="#2B0A12" stroke-width="3" opacity=".5">
+            <path d="M50 180 H112 M50 210 H112 M50 240 H112 M50 270 H112 M50 300 H112"/>
+            <path d="M124 130 H194 M124 160 H194 M124 190 H194 M124 220 H194 M124 250 H194 M124 280 H194 M124 310 H194"/>
+            <path d="M206 155 H272 M206 185 H272 M206 215 H272 M206 245 H272 M206 275 H272 M206 305 H272"/>
+            <path d="M284 200 H346 M284 230 H346 M284 260 H346 M284 290 H346"/>
+          </g>
+          <!-- Advent stars in the windows -->
+          <g fill="#FFC857">
+            <path class="wl" style="animation-delay:.2s" d="M81 187 l4 8 l-4 8 l-4 -8 z"/>
+            <path class="wl" style="animation-delay:1.1s" d="M81 277 l4 8 l-4 8 l-4 -8 z"/>
+            <path class="wl" style="animation-delay:.6s" d="M159 137 l4 8 l-4 8 l-4 -8 z"/>
+            <path class="wl" style="animation-delay:1.5s" d="M159 257 l4 8 l-4 8 l-4 -8 z"/>
+            <path class="wl" style="animation-delay:.9s" d="M239 162 l4 8 l-4 8 l-4 -8 z"/>
+            <path class="wl" style="animation-delay:.3s" d="M239 282 l4 8 l-4 8 l-4 -8 z"/>
+            <path class="wl" style="animation-delay:1.3s" d="M315 207 l4 8 l-4 8 l-4 -8 z"/>
+          </g>
+          <!-- snow on the rooftops -->
+          <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+            <path d="M52 150 H110 M126 100 H192 M208 125 H270 M286 170 H344"/>
+          </g>
+          <text x="24" y="44" fill="#F9D9DC" font-family="Figtree,Arial" font-size="15" font-weight="700" letter-spacing="2">HAGASTADEN · TIMBER</text>
+        </svg>
+      </div>
+      <div>
+        <div class="tag rv">Stockholm · Cederhusen</div>
+        <h3 class="rv">We built skyscrapers out of wood, on top of a motorway.</h3>
+        <p class="rv">Four timber buildings of 10–13 storeys in Hagastaden: central Stockholm's first solid-wood residential block, built for Folkhem. Wood was more than the greener choice. It was light enough to build over the E4/E20 tunnels, where a heavier building could never have stood. We were involved from design to final build.</p>
+        <div class="facts rv">
+          <span>4 towers · 10–13 floors</span><span>~240 homes</span><span>Solid wood</span><span>Built over tunnels</span>
+        </div>
+        <p class="lesson rv">What we learned: the more sustainable choice can also be the smarter engineering choice.</p>
+      </div>
+    </article>
+
+    <!-- West Link -->
+    <article class="project">
+      <div class="art rv" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#2B0A12"/>
+          <g fill="#4A1220">
+            <rect x="30" y="90" width="40" height="70"/><rect x="80" y="70" width="50" height="90"/><rect x="140" y="100" width="36" height="60"/>
+            <rect x="186" y="60" width="44" height="100"/><rect x="240" y="85" width="56" height="75"/><rect x="306" y="105" width="64" height="55"/>
+          </g>
+          <rect x="0" y="160" width="400" height="6" fill="#C99AA2"/>
+          <path d="M0 300 C 80 300, 120 230, 200 230 S 320 300, 400 300" fill="none" stroke="#4A1220" stroke-width="80" stroke-linecap="round"/>
+          <path d="M0 300 C 80 300, 120 230, 200 230 S 320 300, 400 300" fill="none" stroke="#F61B33" stroke-width="4" stroke-dasharray="16 12">
+            <animate attributeName="stroke-dashoffset" from="0" to="-56" dur="1.2s" repeatCount="indefinite"/>
+          </path>
+          <circle r="10" fill="#FDEDEE">
+            <animateMotion dur="5s" repeatCount="indefinite" path="M0 300 C 80 300, 120 230, 200 230 S 320 300, 400 300"/>
+          </circle>
+          <text x="24" y="44" fill="#F9D9DC" font-family="Figtree,Arial" font-size="15" font-weight="700" letter-spacing="2">GÖTEBORG · UNDERGROUND</text>
+        </svg>
+      </div>
+      <div>
+        <div class="tag rv">Gothenburg · West Link (Västlänken)</div>
+        <h3 class="rv">We're building a railway beneath a living city.</h3>
+        <p class="rv">Under the canals and streets of central Gothenburg, our teams are tunnelling one of Sweden's most complex infrastructure projects: the Haga–Otterhällan section, the Stora Hamnkanalen contract, and the critical Korsvägen work, which Trafikverket asked us to take over in 2025. When it really matters, they call Veidekke.</p>
+        <div class="facts rv">
+          <span>~500 m double-track tunnel</span><span>3 West Link contracts</span><span>For Trafikverket</span>
+        </div>
+        <p class="lesson rv">What we learned: trust is earned project by project, and it brings the next big challenge to us.</p>
+      </div>
+    </article>
+
+    <div class="principle">
+      <div class="rv"><b>Curious</b><p>Say yes to the unusual job. That's how we build capabilities nobody else has.</p></div>
+      <div class="rv d1"><b>Careful</b><p>Bold never means risky. We test, plan and calculate before we commit.</p></div>
+      <div class="rv d2"><b>Capable</b><p>Every unique project leaves us stronger for the next one, and more valuable to our customers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PIVOT -->
+<section class="red pivot">
+  <div class="garland" data-colors="#FFC857,#FFFFFF,#2B0A12,#FFFFFF" data-wire="#2B0A12" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Looking ahead</div>
+    <h2 class="rv">What got us here is how we'll get there.</h2>
+    <p class="rv d1">Our people, our care and our courage built 2026. Like the Advent candles, our promises for 2027 light up one by one, and the fourth candle is you.</p>
+
+    <div class="advent rv d2" id="advent" aria-label="Four Advent candles: People, Green, Digital, You">
+      <svg viewBox="0 0 360 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="cglow"><stop offset="0" stop-color="#FFC857" stop-opacity=".9"/><stop offset="1" stop-color="#FFC857" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- holder -->
+        <rect x="18" y="150" width="324" height="20" rx="8" fill="#2B0A12"/>
+        <path d="M28 150 h304" stroke="#4A1220" stroke-width="6" stroke-linecap="round"/>
+        <!-- lingonberries & greenery -->
+        <g fill="#FFFFFF" opacity=".9"><circle cx="40" cy="149" r="4"/><circle cx="104" cy="148" r="3.5"/><circle cx="184" cy="149" r="4"/><circle cx="264" cy="148" r="3.5"/><circle cx="322" cy="149" r="4"/></g>
+        <g fill="#C8102E"><circle cx="50" cy="146" r="3"/><circle cx="96" cy="146" r="3"/><circle cx="176" cy="146" r="3"/><circle cx="256" cy="146" r="3"/><circle cx="314" cy="146" r="3"/></g>
+        <!-- candles -->
+        <g class="candle"><circle class="glow" cx="65" cy="44" r="36" fill="url(#cglow)"/><rect x="48" y="64" width="34" height="86" rx="4" fill="#FFFFFF"/><path d="M65 64 V54" stroke="#2B0A12" stroke-width="2"/><path class="flame" d="M65 30 C 75 44, 72 54, 65 56 C 58 54, 55 44, 65 30 Z" fill="#FFC857"/><text class="lbl" x="65" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Figtree,Arial" font-size="14" font-weight="800">People</text></g>
+        <g class="candle"><circle class="glow" cx="145" cy="44" r="36" fill="url(#cglow)"/><rect x="128" y="64" width="34" height="86" rx="4" fill="#FFFFFF"/><path d="M145 64 V54" stroke="#2B0A12" stroke-width="2"/><path class="flame" d="M145 30 C 155 44, 152 54, 145 56 C 138 54, 135 44, 145 30 Z" fill="#FFC857"/><text class="lbl" x="145" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Figtree,Arial" font-size="14" font-weight="800">Green</text></g>
+        <g class="candle"><circle class="glow" cx="225" cy="44" r="36" fill="url(#cglow)"/><rect x="208" y="64" width="34" height="86" rx="4" fill="#FFFFFF"/><path d="M225 64 V54" stroke="#2B0A12" stroke-width="2"/><path class="flame" d="M225 30 C 235 44, 232 54, 225 56 C 218 54, 215 44, 225 30 Z" fill="#FFC857"/><text class="lbl" x="225" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Figtree,Arial" font-size="14" font-weight="800">Digital</text></g>
+        <g class="candle"><circle class="glow" cx="305" cy="44" r="36" fill="url(#cglow)"/><rect x="288" y="64" width="34" height="86" rx="4" fill="#FFFFFF"/><path d="M305 64 V54" stroke="#2B0A12" stroke-width="2"/><path class="flame" d="M305 30 C 315 44, 312 54, 305 56 C 298 54, 295 44, 305 30 Z" fill="#FFC857"/><text class="lbl" x="305" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Figtree,Arial" font-size="14" font-weight="800">You</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 6. STRATEGY PILLARS -->
+<section class="pillars">
+  <div class="wrap">
+    <div class="eyebrow rv">Our focus for 2027</div>
+    <h2 class="rv">Three promises for <span class="accent">2027.</span></h2>
+
+    <article class="pillar">
+      <div class="n rv">01</div>
+      <div>
+        <h3 class="rv">People first. Always.</h3>
+        <p class="lead rv">We'll keep building a culture where people look out for each other: on site, in the office and at home. That means a safe workplace every day and a company financially strong enough to give everyone security, year after year.</p>
+        <div class="you">
+          <div class="rv"><b>Safety</b><p>Every colleague goes home safe. Zero serious injuries is our goal.</p></div>
+          <div class="rv d1"><b>Care</b><p>Notice each other, speak up, and never walk past a risk or a struggling colleague.</p></div>
+          <div class="rv d2"><b>Security</b><p>Steady, sustainable growth so every job at Veidekke Sweden stands on solid ground.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="pillar">
+      <div class="n rv">02</div>
+      <div>
+        <h3 class="rv">Leading the green shift, not following it.</h3>
+        <p class="lead rv">Veidekke aims to halve its greenhouse gas emissions by 2030 and reach net zero by 2045. We'll get there faster when every one of us knows how. So in 2027 we're investing in knowledge: new learning programmes, workshops and hands-on activities on sustainable building for every employee.</p>
+        <div class="you">
+          <div class="rv"><b>Learn</b><p>New sustainability training open to everyone, from site to office.</p></div>
+          <div class="rv d1"><b>Act</b><p>Bring your ideas for less waste, lower emissions and smarter materials.</p></div>
+          <div class="rv d2"><b>Lead</b><p>Like at Cederhusen: show customers the greener way is the smarter way.</p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 7. DIGITAL REVEAL -->
+<section class="reveal-digital">
+  <div class="wrap">
+    <div class="rv"><span class="new">New in 2027</span></div>
+    <h2 class="rv" style="margin-top:28px">03 — Say hello to <span class="accent">digital Veidekke.</span></h2>
+    <p class="lead rv">Here's the surprise. In 2027 we're launching a brand-new department dedicated to digitalisation. Its mission: build the capability for our first truly <strong style="color:#fff">paperless projects</strong>.</p>
+
+    <div class="paper" id="paper" aria-hidden="true">
+      <div class="sheet s1"></div><div class="sheet s2"></div><div class="sheet s3"></div>
+      <div class="to">→</div>
+      <div class="tablet">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#F61B33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 50 L32 14 L52 50 Z"/><path d="M24 50 V38 H40 V50"/></svg>
+      </div>
+    </div>
+
+    <div class="dig-grid">
+      <div class="rv"><b>Less paperwork</b><p>Drawings, checklists and approvals in your pocket, always up to date.</p></div>
+      <div class="rv d1"><b>More time to build</b><p>Less chasing documents, more time for the craft and for each other.</p></div>
+      <div class="rv d2"><b>Safer & greener</b><p>Real-time safety data, fewer errors, less waste: digital supports pillars 01 and 02.</p></div>
+    </div>
+    <p class="lead rv" style="margin-top:36px">Just like Kiruna and Cederhusen, it starts as an experiment and becomes a capability. We'll start small, test carefully, and learn together, with you shaping it from day one.</p>
+  </div>
+</section>
+
+<!-- 8. WHAT YOU CAN DO -->
+<section class="promise">
+  <div class="wrap">
+    <div class="eyebrow rv">Your part, starting in January</div>
+    <h2 class="rv">The strategy only works <span class="accent">with you.</span></h2>
+    <ol class="actions">
+      <li class="rv"><div><b>Start every day with safety</b><span>Take a minute at the start of each shift to check the risks, then look out for the people around you.</span></div></li>
+      <li class="rv d1"><div><b>Join one sustainability session</b><span>Pick a programme or workshop in 2027 and bring one idea back to your team.</span></div></li>
+      <li class="rv d2"><div><b>Volunteer to test digital tools</b><span>The new digital team needs people from site and office to try new ways of working first.</span></div></li>
+      <li class="rv d3"><div><b>Say yes to the unusual</b><span>When a challenge looks impossible, ask "how could we do this safely?" instead of "why we can't".</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 9. FINALE -->
+<section class="finale">
+  <div class="garland" data-colors="#FFC857,#FFFFFF,#2B0A12,#FFFFFF" data-wire="#2B0A12" aria-hidden="true"></div>
+  <div class="wrap">
+    <!-- A Christmas tree built block by block, Veidekke squares -->
+    <svg class="tree" id="tree" viewBox="0 0 240 290" aria-hidden="true">
+      <defs><filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <!-- trunk (placed first) -->
+      <rect class="tb" style="--d:0s"   x="100" y="236" width="40" height="34" rx="5" fill="#2B0A12"/>
+      <!-- row 4 -->
+      <rect class="tb" style="--d:.25s" x="23" y="188" width="44" height="44" rx="6" fill="#2B0A12"/>
+      <rect class="tb" style="--d:.4s" x="73" y="188" width="44" height="44" rx="6" fill="#4A1220"/>
+      <rect class="tb" style="--d:.55s" x="123" y="188" width="44" height="44" rx="6" fill="#2B0A12"/>
+      <rect class="tb" style="--d:.7s" x="173" y="188" width="44" height="44" rx="6" fill="#4A1220"/>
+      <!-- row 3 -->
+      <rect class="tb" style="--d:.95s" x="48" y="138" width="44" height="44" rx="6" fill="#4A1220"/>
+      <rect class="tb" style="--d:1.1s" x="98"  y="138" width="44" height="44" rx="6" fill="#FFFFFF"/>
+      <rect class="tb" style="--d:1.25s" x="148" y="138" width="44" height="44" rx="6" fill="#4A1220"/>
+      <!-- row 2 -->
+      <rect class="tb" style="--d:1.5s" x="73" y="88"  width="44" height="44" rx="6" fill="#2B0A12"/>
+      <rect class="tb" style="--d:1.65s" x="123" y="88"  width="44" height="44" rx="6" fill="#2B0A12"/>
+      <!-- row 1 -->
+      <rect class="tb" style="--d:1.9s" x="98"  y="38"  width="44" height="44" rx="6" fill="#4A1220"/>
+      <!-- ornaments -->
+      <g class="orn" filter="url(#glow2)" fill="#FFC857">
+        <circle cx="45" cy="210" r="5"/><circle cx="145" cy="210" r="5"/><circle cx="195" cy="210" r="5"/>
+        <circle cx="70" cy="160" r="5"/><circle cx="170" cy="160" r="5"/><circle cx="120" cy="160" r="5" fill="#F61B33"/>
+        <circle cx="95" cy="110" r="5"/><circle cx="145" cy="110" r="5"/><circle cx="120" cy="60" r="5"/>
+      </g>
+      <!-- star -->
+      <path class="star" filter="url(#glow2)" fill="#FFC857" d="M120 2 L126 16 L141 17 L129.5 26.5 L133 41 L120 33 L107 41 L110.5 26.5 L99 17 L114 16 Z"/>
+      <!-- gifts -->
+      <g class="gift">
+        <rect x="40" y="246" width="40" height="28" rx="4" fill="#FFFFFF"/><rect x="57" y="246" width="6" height="28" fill="#F61B33"/>
+        <rect x="160" y="252" width="34" height="22" rx="4" fill="#2B0A12"/><rect x="174" y="252" width="6" height="22" fill="#FFC857"/>
+      </g>
+    </svg>
+    <div class="eyebrow rv" style="color:var(--burgundy)">2026 → 2027</div>
+    <h2 class="rv">Proud of you.</h2>
+    <p class="rv d1">You moved a church, built wooden skyscrapers and are tunnelling under a city, and made it home safe. Imagine what we'll build next, together.</p>
+    <div class="tack rv d2">Tack för i år. God jul &amp; gott nytt år!</div>
+    <button class="share rv d3" id="share" type="button">Share with a colleague ↗</button>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Internal recap for Veidekke Sweden employees. All figures are for Veidekke Sweden (Construction Sweden + Infrastructure Sweden), from Veidekke's annual reports 2024–2025, Q3 2026 report and Veidekke Sweden press releases. Amounts reported in NOK are converted to SEK at the Riksbank annual average rate (2025: 1 NOK = 0.94445 SEK; 2024: 1 NOK = 0.98319 SEK). Q3 2026 growth rates are in local currency.
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll progress + topbar contrast
+  const bar = document.getElementById('progress');
+  const top = document.getElementById('topbar');
+  const darkSecs = [...document.querySelectorAll('.hero,.dark,.reveal-digital,.red,.finale')];
+  function onScroll(){
+    const h = document.documentElement;
+    bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`;
+    const y = 40;
+    const onDark = darkSecs.some(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
+    top.classList.toggle('on-light', !onDark);
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  const fmt = (v, d) => d ? v.toFixed(d) : Math.round(v).toLocaleString("en-US");
+  // count up
+  function count(el){
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+    if (reduce){ el.textContent = fmt(end, dec); return; }
+    const t0 = performance.now(), dur = 1600;
+    (function step(t){
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(end * e, dec);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      el.classList.add('in');
+      el.querySelectorAll('[data-count]').forEach(count);
+      if (el.matches('[data-count]')) count(el);
+      el.querySelectorAll('[data-bars] b').forEach(b => b.style.height = (b.dataset.h * 1.1) + 'px');
+      if (el.id === 'paper') el.classList.add('go');
+      io.unobserve(el);
+    });
+  }, {threshold:.25});
+  document.querySelectorAll('.rv, .stat, #paper').forEach(el => io.observe(el));
+
+  // ===== JUL EDITION =====
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // snowfall
+  if (!reduce){
+    const layer = document.createElement('div');
+    layer.className = 'snowfall'; layer.setAttribute('aria-hidden','true');
+    const n = innerWidth < 700 ? 34 : 64;
+    for (let i = 0; i < n; i++){
+      const f = document.createElement('i');
+      const s = 2 + Math.random() * 5;
+      f.style.cssText = `left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.45 + Math.random()*.5};` +
+        `--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(9 + Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s`;
+      layer.appendChild(f);
+    }
+    document.body.appendChild(layer);
+  }
+
+  // crane lights: along the tie line and down the mast
+  const lights = document.getElementById('crane-lights');
+  if (lights){
+    const cols = ['#FFC857','#FFFFFF','#F61B33'];
+    let k = 0;
+    const bulb = (x, y) => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', '2.6');
+      c.setAttribute('fill', cols[k % 3]); c.setAttribute('class', 'cb');
+      c.style.animationDelay = (-(k * 0.37) % 1.3).toFixed(2) + 's';
+      lights.appendChild(c); k++;
+    };
+    for (let t = 0.06; t <= 1.0001; t += 0.065) bulb(218 + (14 - 218) * t, 12 + (42 - 12) * t + 3);
+    for (let t = 0.12; t <= 1.0001; t += 0.22) bulb(218 + (292 - 218) * t, 12 + (42 - 12) * t + 3);
+    for (let y = 70; y < 360; y += 18) bulb((y / 18) % 2 < 1 ? 207 : 229, y);
+  }
+
+  // garlands of lights
+  function buildGarland(g){
+    const cols = (g.dataset.colors || '#F61B33,#FFC857').split(',');
+    const wire = g.dataset.wire || '#2B0A12';
+    const segs = innerWidth < 700 ? 3 : 6, W = 1000, top = 6, sag = 30;
+    let d = `M0 ${top}`;
+    for (let i = 0; i < segs; i++){ const x0 = i*W/segs, x1 = (i+1)*W/segs; d += ` Q ${(x0+x1)/2} ${top + sag*2} ${x1} ${top}`; }
+    g.innerHTML = `<svg viewBox="0 0 ${W} 52" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${wire}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+    let k = 0;
+    for (let i = 0; i < segs; i++){
+      for (const t of [.16,.33,.5,.67,.84]){
+        const x = (i + t) * W / segs;
+        const y = (1-t)*(1-t)*top + 2*(1-t)*t*(top + sag*2) + t*t*top;
+        const slope = 2*(1-t)*(sag*2) - 2*t*(sag*2);
+        const b = document.createElement('span');
+        b.className = 'gb';
+        const c = cols[k % cols.length];
+        b.style.cssText = `left:${x/10}%;top:${y}px;background:${c};box-shadow:0 0 10px ${c};--r:${(-slope*0.25).toFixed(1)}deg;animation-delay:-${((k*0.43)%1.5).toFixed(2)}s`;
+        g.appendChild(b); k++;
+      }
+    }
+  }
+  document.querySelectorAll('.garland').forEach(buildGarland);
+
+  // advent candles + block tree light up when seen
+  const jul = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      if (el.id === 'advent'){
+        el.querySelectorAll('.candle').forEach((c, i) => setTimeout(() => c.classList.add('lit'), reduce ? 0 : 500 + i * 750));
+      } else el.classList.add('go');
+      jul.unobserve(el);
+    });
+  }, {threshold:.35});
+  ['advent','tree'].forEach(id => { const el = document.getElementById(id); if (el) jul.observe(el); });
+
+  // share
+  document.getElementById('share').addEventListener('click', async () => {
+    const data = {title: document.title, url: location.href};
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(location.href); alert('Link copied!'); }
+    } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
